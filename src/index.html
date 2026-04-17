@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Board Checker</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <nav>
+      <div class="logo">ANTIGRAVITY</div>
+      <div class="nav-item active" data-view="dashboard">Доска</div>
+      <div class="nav-item" data-view="history">История</div>
+      <div style="flex:1"></div>
+      <div class="nav-item" data-view="settings">Настройки</div>
+    </nav>
+
+    <div class="global-actions">
+      <button class="btn btn-primary" id="add-site-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        Добавить сайт
+      </button>
+      <button class="btn btn-secondary" id="start-all-btn">Запустить всё</button>
+      <button class="btn btn-secondary" id="stop-all-btn">Остановить всё</button>
+      <div style="margin-left: auto; color: var(--text-dim); font-size: 0.9rem;">
+        Всего проверок (сессия): <span id="global-counter" style="color: var(--success); font-weight: 700;">0</span>
+      </div>
+    </div>
+
+    <main>
+      <!-- Dashboard View -->
+      <section id="dashboard-view">
+        <div class="board-grid" id="sites-grid">
+          <!-- Site cards will be injected here -->
+          
+          <!-- Add Card Placeholder -->
+          <div class="site-card add-card" id="add-card-placeholder">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <span style="font-weight: 600; color: var(--accent);">Новый проект</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- History View -->
+      <section id="history-view" style="display:none">
+        <h1>История результатов</h1>
+        <div class="site-card" style="padding:0">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase;">
+                <th style="padding: 16px; text-align: left;">Дата</th>
+                <th style="padding: 16px; text-align: left;">Сайт</th>
+                <th style="padding: 16px; text-align: left;">Логин</th>
+                <th style="padding: 16px; text-align: left;">Статус</th>
+                <th style="padding: 16px; text-align: left;">Данные</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- History rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="settings-view" style="display:none">
+        <h1>Настройки системы</h1>
+        <div class="site-card">
+          <label>Глобальная задержка (мс)</label>
+          <input type="text" class="modal-input" id="global-delay" value="5000">
+          
+          <label>API Key (Optional)</label>
+          <input type="password" class="modal-input" placeholder="OpenAI / Ollama key">
+          
+          <div style="margin-top:20px; padding-top:20px; border-top: 1px solid var(--border);">
+            <h3>Уведомления</h3>
+            <label style="display:flex; gap:10px; align-items: center; margin-top:10px;">
+              <input type="checkbox" checked> Звук при успехе
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="add-site-modal" style="display:none">
+      <div class="modal">
+        <h2>Новый сайт на доску</h2>
+        <label>Название проекта</label>
+        <input type="text" class="modal-input" id="new-site-name" placeholder="Напр: Tiwar.ru">
+        
+        <label>URL сайта</label>
+        <input type="text" class="modal-input" id="new-site-url" placeholder="https://...">
+
+        <label>Файл с аккаунтами</label>
+        <div style="display:flex; gap:10px; margin-bottom: 24px;">
+          <input type="text" class="modal-input" id="new-site-accounts" readonly placeholder="Выберите файл..." style="margin-bottom:0">
+          <button class="btn btn-secondary" id="pick-accounts-btn">Файл</button>
+        </div>
+
+        <div style="display:flex; gap:12px;">
+          <button class="btn btn-secondary" id="close-modal-btn" style="flex:1">Отмена</button>
+          <button class="btn btn-primary" id="save-new-site-btn" style="flex:1">Создать блок</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
